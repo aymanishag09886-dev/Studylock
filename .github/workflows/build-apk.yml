@@ -14,7 +14,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project files
-        run: unzip -o StudyLockApp_GitHub_v2.zip
+        run: |
+          unzip -o StudyLockApp_GitHub_v2.zip
+          sed -i '/DISALLOW_SET_TIME/d' app/src/main/java/com/studylock/app/PolicyManager.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
